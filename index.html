@@ -13,6 +13,7 @@
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <div class="snowfall" aria-hidden="true"></div>
 
   <header class="header">
     <div class="header__accent"></div>
@@ -81,6 +82,12 @@
               <option value="Citrico">Cítrico</option>
             </select>
           </div>
+          <div class="filter-group">
+            <label for="filterTipo">Tipo</label>
+            <select id="filterTipo">
+              <option value="">Todos os tipos</option>
+            </select>
+          </div>
           <button class="filter-clear" id="filterClear" type="button">Limpar</button>
         </div>
       </div>
@@ -123,6 +130,13 @@
               <path d="M21 21l-4.35-4.35"/>
             </svg>
             <input type="search" id="searchInput" placeholder="Buscar perfume, marca ou família olfativa…" autocomplete="off" aria-label="Buscar produtos">
+          </div>
+
+          <div class="category-bar" id="categoryBar" role="group" aria-label="Filtrar por categoria">
+            <button type="button" class="category-btn" data-tipo="Perfume">Perfumes</button>
+            <button type="button" class="category-btn" data-tipo="Hidratante">Hidratantes</button>
+            <button type="button" class="category-btn" data-tipo="Body Splash">Body Splash</button>
+            <button type="button" class="category-btn" data-tipo="Kit">Kits</button>
           </div>
         </div>
 

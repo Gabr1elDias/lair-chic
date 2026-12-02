@@ -25,6 +25,10 @@ const Products = (() => {
   }
 
   function normalize(row) {
+    const rawTipo = String(row.tipo || row.Tipo || "").trim();
+    const tiposValidos = ["Perfume", "Hidratante", "Body Splash", "Kit"];
+    const tipo = tiposValidos.includes(rawTipo) ? rawTipo : "Perfume"; // default = Perfume
+
     return {
       id: String(row.id || row.ID || "").trim(),
       nome: String(row.nome || row.Nome || "").trim(),
@@ -41,6 +45,7 @@ const Products = (() => {
       ativo: parseBool(row.ativo !== undefined ? row.ativo : row.Ativo !== undefined ? row.Ativo : true),
       // Se volume vier vazio da planilha (""), usa o default; se vier "100ml", usa "100ml"
       volume: (String(row.volume || row.Volume || "").trim() || CONFIG.DEFAULT_VOLUME || "25ml"),
+      tipo,
     };
   }
 
@@ -108,12 +113,18 @@ const Products = (() => {
     return [...new Set(all.map((p) => p.marca).filter(Boolean))].sort();
   }
 
+  function getTypes() {
+    const tiposValidos = ["Perfume", "Hidratante", "Body Splash", "Kit"];
+    return tiposValidos.filter((t) => all.some((p) => p.tipo === t));
+  }
+
   function filter(filters) {
     return all.filter((p) => {
       if (filters.marca && p.marca !== filters.marca) return false;
       if (filters.genero && p.genero !== filters.genero) return false;
       if (filters.linha && p.linha !== filters.linha) return false;
       if (filters.familia && p.familia !== filters.familia) return false;
+      if (filters.tipo && p.tipo !== filters.tipo) return false;
       if (filters.busca) {
         const q = filters.busca.toLowerCase();
         const haystack = [p.nome, p.marca, p.linha, p.familia, p.descricao].join(" ").toLowerCase();
@@ -137,6 +148,7 @@ const Products = (() => {
     getById,
     getFeatured,
     getBrands,
+    getTypes,
     filter,
     formatPrice,
     isOutOfStock,

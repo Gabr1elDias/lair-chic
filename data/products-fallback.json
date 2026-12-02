@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "id": "1",
     "nome": "Sauvage Elixir",
@@ -13,7 +13,8 @@
     "destaque": true,
     "novidade": false,
     "ativo": true,
-    "volume": "25ml"
+    "volume": "25ml",
+    "tipo": "Perfume"
   },
   {
     "id": "2",
@@ -29,7 +30,8 @@
     "destaque": true,
     "novidade": false,
     "ativo": true,
-    "volume": "25ml"
+    "volume": "25ml",
+    "tipo": "Perfume"
   },
   {
     "id": "3",
@@ -45,7 +47,8 @@
     "destaque": true,
     "novidade": false,
     "ativo": true,
-    "volume": "25ml"
+    "volume": "25ml",
+    "tipo": "Perfume"
   },
   {
     "id": "4",
@@ -61,7 +64,8 @@
     "destaque": false,
     "novidade": true,
     "ativo": true,
-    "volume": "25ml"
+    "volume": "25ml",
+    "tipo": "Perfume"
   },
   {
     "id": "5",
@@ -77,7 +81,8 @@
     "destaque": false,
     "novidade": true,
     "ativo": true,
-    "volume": "25ml"
+    "volume": "25ml",
+    "tipo": "Perfume"
   },
   {
     "id": "6",
@@ -93,7 +98,8 @@
     "destaque": false,
     "novidade": false,
     "ativo": true,
-    "volume": "25ml"
+    "volume": "25ml",
+    "tipo": "Perfume"
   },
   {
     "id": "7",
@@ -109,7 +115,8 @@
     "destaque": false,
     "novidade": false,
     "ativo": true,
-    "volume": "25ml"
+    "volume": "25ml",
+    "tipo": "Perfume"
   },
   {
     "id": "8",
@@ -125,6 +132,58 @@
     "destaque": false,
     "novidade": false,
     "ativo": true,
-    "volume": "25ml"
+    "volume": "25ml",
+    "tipo": "Perfume"
+  },
+  {
+    "id": "9",
+    "nome": "Hidratante Corporal Velvet Rose",
+    "marca": "L'air Chic",
+    "genero": "Feminino",
+    "linha": "Designer",
+    "familia": "Floral",
+    "preco": 89.9,
+    "estoque": 10,
+    "descricao": "Hidratação profunda com toque aveludado e notas de rosas damascenas. 200ml.",
+    "imagem": "assets/carrosel1.png",
+    "destaque": true,
+    "novidade": true,
+    "ativo": true,
+    "volume": "200ml",
+    "tipo": "Hidratante"
+  },
+  {
+    "id": "10",
+    "nome": "Body Splash Vanilla Sunset",
+    "marca": "L'air Chic",
+    "genero": "Feminino",
+    "linha": "Designer",
+    "familia": "Doce",
+    "preco": 69.9,
+    "estoque": 8,
+    "descricao": "Perfuração leve e refrescante com baunilha gourmand e flor de laranjeira. 250ml.",
+    "imagem": "assets/carrosel2.png",
+    "destaque": false,
+    "novidade": true,
+    "ativo": true,
+    "volume": "250ml",
+    "tipo": "Body Splash"
+  },
+  {
+    "id": "11",
+    "nome": "Kit Presente Privée",
+    "marca": "L'air Chic",
+    "genero": "Unisex",
+    "linha": "Nicho",
+    "familia": "Amadeirado",
+    "preco": 259.9,
+    "estoque": 4,
+    "descricao": "Kit exclusivo contendo Eau de Parfum 25ml e Hidratante Corporal 150ml.",
+    "imagem": "assets/carrosel3.png",
+    "destaque": true,
+    "novidade": false,
+    "ativo": true,
+    "volume": "Kit",
+    "tipo": "Kit"
   }
 ]

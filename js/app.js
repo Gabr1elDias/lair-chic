@@ -19,6 +19,7 @@ const App = (() => {
     els.filterGenero = $("filterGenero");
     els.filterLinha = $("filterLinha");
     els.filterFamilia = $("filterFamilia");
+    els.filterTipo = $("filterTipo");
     els.searchInput = $("searchInput");
     els.filterClear = $("filterClear");
     els.carouselTrack = $("carouselTrack");
@@ -130,12 +131,35 @@ const App = (() => {
     });
   }
 
+  function populateTypeFilter() {
+    const types = Products.getTypes();
+    if (!els.filterTipo) return;
+    // Limpa opções existentes (mantém "Todas")
+    while (els.filterTipo.children.length > 1) {
+      els.filterTipo.removeChild(els.filterTipo.lastChild);
+    }
+    // Adiciona opções disponíveis
+    const labels = {
+      "Perfume": "Perfumes",
+      "Hidratante": "Hidratantes",
+      "Body Splash": "Body Splash",
+      "Kit": "Kits",
+    };
+    types.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = labels[t] || t;
+      els.filterTipo.appendChild(opt);
+    });
+  }
+
   function getFilters() {
     return {
       marca: els.filterMarca.value,
       genero: els.filterGenero.value,
       linha: els.filterLinha.value,
       familia: els.filterFamilia.value,
+      tipo: els.filterTipo ? els.filterTipo.value : "",
       busca: els.searchInput ? els.searchInput.value.trim() : "",
     };
   }
@@ -410,8 +434,32 @@ const App = (() => {
   }
 
   function bindEvents() {
-    [els.filterMarca, els.filterGenero, els.filterLinha, els.filterFamilia].forEach((el) => {
+    [els.filterMarca, els.filterGenero, els.filterLinha, els.filterFamilia, els.filterTipo].forEach((el) => {
       el.addEventListener("change", renderProducts);
+    });
+
+    // Event listeners para os botões da category bar (com toggle para desselecionar)
+    document.querySelectorAll(".category-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const isActive = btn.classList.contains("is-active");
+        // Remove is-active de todos
+        document.querySelectorAll(".category-btn").forEach((b) => b.classList.remove("is-active"));
+        
+        if (isActive) {
+          // Se já estava ativo, desativa (mostra todos)
+          if (els.filterTipo) {
+            els.filterTipo.value = "";
+            els.filterTipo.dispatchEvent(new Event("change"));
+          }
+        } else {
+          // Adiciona is-active no clicado
+          btn.classList.add("is-active");
+          if (els.filterTipo) {
+            els.filterTipo.value = btn.dataset.tipo || "";
+            els.filterTipo.dispatchEvent(new Event("change"));
+          }
+        }
+      });
     });
 
     if (els.searchInput) {
@@ -423,6 +471,7 @@ const App = (() => {
       els.filterGenero.value = "";
       els.filterLinha.value = "";
       els.filterFamilia.value = "";
+      els.filterTipo.value = "";
       if (els.searchInput) els.searchInput.value = "";
       renderProducts();
     });
@@ -518,8 +567,69 @@ const App = (() => {
     });
   }
 
+  function initSnowfall() {
+    const container = document.querySelector('.snowfall');
+    if (!container) return;
+    container.innerHTML = '';
+    const symbols = ['❄', '✨', '❄', '·', '✦'];
+    const count = 25;
+    const flakes = [];
+
+    for (let i = 0; i < count; i++) {
+      const span = document.createElement('span');
+      span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      const flake = {
+        el: span,
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * -window.innerHeight,
+        vy: 1 + Math.random() * 2,
+        vx: (Math.random() - 0.5) * 0.8,
+        size: 0.7 + Math.random() * 0.8,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 2
+      };
+
+      span.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        font-size: ${flake.size}rem;
+        color: #b49a6c;
+        user-select: none;
+        pointer-events: none;
+        z-index: 999;
+        will-change: transform;
+      `;
+      container.appendChild(span);
+      flakes.push(flake);
+    }
+
+    function update() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      flakes.forEach(f => {
+        f.y += f.vy;
+        f.x += f.vx;
+        f.rot += f.vrot;
+
+        if (f.y > h + 30) {
+          f.y = -30;
+          f.x = Math.random() * w;
+        }
+        if (f.x < -20) f.x = w + 20;
+        if (f.x > w + 20) f.x = -20;
+
+        f.el.style.transform = `translate3d(${f.x}px, ${f.y}px, 0) rotate(${f.rot}deg)`;
+      });
+      requestAnimationFrame(update);
+    }
+
+    requestAnimationFrame(update);
+  }
+
   async function init() {
     initElements();
+    initSnowfall();
     els.year.textContent = new Date().getFullYear();
     Cart.load();
     Cart.onChange(renderCart);
@@ -527,6 +637,7 @@ const App = (() => {
 
     await Products.load();
     populateBrandFilter();
+    populateTypeFilter();
     renderCarousel();
     renderProducts();
     bindEvents();
@@ -545,6 +656,7 @@ const App = (() => {
         if (hasChanges) {
           console.log('[LairChic] Produtos atualizados automaticamente da planilha');
           populateBrandFilter();
+          populateTypeFilter();
           renderCarousel();
           renderProducts();
         }

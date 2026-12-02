@@ -1429,6 +1429,59 @@ textarea {
   box-shadow: 0 0 0 3px rgba(180, 154, 108, 0.15);
 }
 
+/* ── Category bar (filtro rápido por tipo) ── */
+
+.category-bar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.category-btn {
+  position: relative;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 31, 27, 0.12);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--black-soft);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all var(--transition);
+  outline: none;
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.04);
+}
+
+.category-btn:hover {
+  background: var(--panel);
+  border-color: rgba(34, 31, 27, 0.25);
+  color: var(--black);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(26, 26, 26, 0.06);
+}
+
+.category-btn.is-active {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+  box-shadow: 0 6px 18px rgba(26, 26, 26, 0.12);
+}
+
+.category-btn.is-active:hover {
+  background: #101010;
+  border-color: #101010;
+  color: var(--white);
+}
+
+/* Esconde o select original de tipo (ele só serve como back-end para os botões visuais) */
+#filterTipo {
+  display: none !important;
+}
+
 /* ── WhatsApp flutuante ── */
 
 .whatsapp-float {
@@ -1446,7 +1499,49 @@ textarea {
   border-radius: 50%;
   box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38);
   transition: transform var(--transition), box-shadow var(--transition);
+/* ── Holiday / Festive touch (Flocos de neve caindo e iluminação amarela nos cards) ── */
+
+.snowfall {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+  overflow: hidden;
 }
+
+.snowflake {
+  position: fixed;
+  top: -40px;
+  color: var(--accent);
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  opacity: 0.85;
+  user-select: none;
+  pointer-events: none;
+  z-index: 99;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
 
 .whatsapp-float:hover {
   transform: translateY(-3px) scale(1.05);
